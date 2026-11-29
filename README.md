@@ -45,3 +45,10 @@ returns `len(text) + 1`, and `find("")` returns every start index from `0` to
 occurs everywhere", and it is what the tests pin down.  Patterns are matched by
 start index, so occurrences may overlap: `find("aa")` on `"aaaa"` is
 `[0, 1, 2]`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
